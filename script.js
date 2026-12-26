@@ -34,7 +34,7 @@ menu.querySelectorAll("a").forEach(a=>a.onclick=()=>{menu.classList.remove("open
 
 // Theme (remembered, respects system default)
 const saved=localStorage.theme;
-if(saved?saved==="light":matchMedia("(prefers-color-scheme: light)").matches)document.body.classList.add("light");
+if(saved==="light")document.body.classList.add("light");
 $("#theme").onclick=()=>{
   document.body.classList.toggle("light");
   localStorage.theme=document.body.classList.contains("light")?"light":"dark";
@@ -138,5 +138,6 @@ if(!reduce){
   ph.style.cursor='pointer';
   ph.addEventListener('click',e=>{for(let i=0;i<46;i++){const c=document.createElement('i');c.className='confetti';c.style.background=['#4285f4','#ea4335','#fbbc05','#34a853'][i%4];c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.append(c);const a=Math.random()*6.28,v=80+Math.random()*180;c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+160)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>c.remove()}});
 }
+
 
 
