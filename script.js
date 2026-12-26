@@ -146,12 +146,13 @@ if(!reduce){
 (()=>{
   const paper=$("#paper"),lb=$("#lightbox");if(!paper)return;
   setTimeout(()=>{},0);
-  paper.addEventListener("transitionend",e=>{if(e.propertyName==="transform")paper.classList.add("live")},{once:true});
+  paper.addEventListener("pointerenter",()=>paper.classList.add("live"));
   if(!reduce&&matchMedia("(hover:hover)").matches){
-    paper.addEventListener("pointermove",e=>{if(!paper.classList.contains("live"))return;const b=paper.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;paper.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.03)`});
+    paper.addEventListener("pointermove",e=>{const b=paper.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;paper.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.03)`});
     paper.addEventListener("pointerleave",()=>paper.style.transform="");
   }
   const open=()=>{lb.classList.add("open");lb.setAttribute("aria-hidden","false")},close=()=>{lb.classList.remove("open");lb.setAttribute("aria-hidden","true")};
   paper.onclick=open;paper.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
   lb.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
+
