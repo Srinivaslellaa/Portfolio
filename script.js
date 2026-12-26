@@ -77,7 +77,7 @@ if(!reduce&&matchMedia("(hover:hover)").matches){
 }
 
 // Contact form -> delivers to your inbox via Web3Forms (free). Paste your access key below.
-const WEB3FORMS_KEY="PASTE_YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_KEY="96e803df-b515-436a-bb95-e1a787f34033";
 $("#form").onsubmit=async e=>{
   e.preventDefault();
   const n=$("#name").value,m=$("#mail").value,t=$("#msg").value,T=$("#toast"),btn=e.target.querySelector("button");
@@ -138,4 +138,5 @@ if(!reduce){
   ph.style.cursor='pointer';
   ph.addEventListener('click',e=>{for(let i=0;i<46;i++){const c=document.createElement('i');c.className='confetti';c.style.background=['#4285f4','#ea4335','#fbbc05','#34a853'][i%4];c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.append(c);const a=Math.random()*6.28,v=80+Math.random()*180;c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*v+'px,'+(Math.sin(a)*v+160)+'px) rotate('+Math.random()*720+'deg)',opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>c.remove()}});
 }
+
 
