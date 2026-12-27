@@ -17,54 +17,129 @@
 <body class="loading">
 <noscript><style>#loader{display:none!important}body.loading{overflow:auto!important}</style></noscript>
 <div id="loader" class="loader" aria-hidden="true">
-  <div class="loader-edge" aria-hidden="true">
-    <svg class="edge-bot" viewBox="0 0 110 120" width="96" height="106" fill="none">
-      <ellipse cx="46" cy="112" rx="26" ry="5" fill="rgba(66,133,244,.3)"/>
-      <g class="bot-body">
-        <g class="leg l1"><rect x="30" y="78" width="11" height="26" rx="5.5" fill="#4285f4"/><rect x="28" y="98" width="18" height="8" rx="4" fill="#ea4335"/></g>
-        <g class="leg l2"><rect x="46" y="78" width="11" height="26" rx="5.5" fill="#34a853"/><rect x="45" y="98" width="18" height="8" rx="4" fill="#fbbc05"/></g>
-        <rect x="26" y="44" width="38" height="40" rx="14" fill="#161b2e" stroke="#4285f4" stroke-width="2.5"/>
-        <text x="35" y="69" fill="#34a853" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">&lt;/&gt;</text>
-        <line x1="46" y1="16" x2="46" y2="8" stroke="#fbbc05" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="46" cy="6" r="4" fill="#ea4335"/>
-        <rect x="24" y="16" width="44" height="32" rx="14" fill="#1b2238" stroke="#4285f4" stroke-width="2.5"/>
-        <rect x="32" y="23" width="32" height="18" rx="8" fill="#07080d"/>
-        <circle cx="44" cy="32" r="3.2" fill="#4285f4"/><circle cx="56" cy="32" r="3.2" fill="#34a853"/>
-        <path d="M58 54 L96 46" stroke="#4285f4" stroke-width="8" stroke-linecap="round"/>
-        <path d="M58 64 L96 62" stroke="#34a853" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="99" cy="46" r="5" fill="#fbbc05"/><circle cx="99" cy="62" r="5" fill="#ea4335"/>
-        <path class="sweat" d="M18 20 L10 14 M16 30 L7 28 M20 12 L15 4" stroke="#fbbc05" stroke-width="2.5" stroke-linecap="round"/>
+  <div class="pusher-rig" id="pusherRig">
+    <div class="dust-cloud">
+      <i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i><i class="puff p4"></i>
+    </div>
+    <svg class="giant-bot" viewBox="0 0 360 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="armorDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e2948"/>
+          <stop offset="100%" stop-color="#0d1324"/>
+        </linearGradient>
+        <linearGradient id="armorLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c3a63"/>
+          <stop offset="100%" stop-color="#151d33"/>
+        </linearGradient>
+        <linearGradient id="gBar" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4285f4"/>
+          <stop offset="35%" stop-color="#ea4335"/>
+          <stop offset="68%" stop-color="#fbbc05"/>
+          <stop offset="100%" stop-color="#34a853"/>
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ground shadow -->
+      <ellipse cx="148" cy="534" rx="115" ry="15" fill="rgba(0,0,0,.55)"/>
+      <ellipse cx="148" cy="534" rx="80" ry="7" fill="rgba(66,133,244,.25)"/>
+
+      <!-- Back leg (striding behind) -->
+      <g class="g-leg back-leg">
+        <rect x="92" y="348" width="44" height="92" rx="22" fill="#16203a" stroke="#34a853" stroke-width="4"/>
+        <circle cx="114" cy="434" r="14" fill="#0f172a" stroke="#fbbc05" stroke-width="4"/>
+        <rect x="90" y="428" width="42" height="84" rx="20" fill="#16203a" stroke="#34a853" stroke-width="4"/>
+        <path d="M74 504 h68 a22 22 0 0 1 22 22 v6 H66 v-12 a16 16 0 0 1 8 -16z" fill="#34a853"/>
+        <rect x="66" y="520" width="98" height="12" rx="6" fill="#fbbc05"/>
+      </g>
+
+      <!-- Back arm pushing against the wall edge (x=356) -->
+      <g class="g-arm back-arm">
+        <path d="M180 232 L262 214 L340 206" stroke="#16203a" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M180 232 L262 214 L340 206" stroke="#34a853" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+        <rect x="332" y="176" width="24" height="60" rx="11" fill="#fbbc05" stroke="#151d33" stroke-width="3"/>
+      </g>
+
+      <!-- Main leaning body group -->
+      <g class="g-torso">
+        <!-- Backpack thruster -->
+        <rect x="46" y="218" width="44" height="110" rx="18" fill="url(#armorDark)" stroke="#ea4335" stroke-width="4"/>
+        <path class="thruster" d="M46 290 L8 278 L22 302 L4 322 L46 312 Z" fill="url(#gBar)" filter="url(#glow)"/>
+
+        <!-- Torso -->
+        <rect x="78" y="198" width="136" height="156" rx="44" fill="url(#armorLight)" stroke="#4285f4" stroke-width="5"/>
+        <rect x="96" y="220" width="100" height="92" rx="22" fill="#070a14" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+        <!-- Glowing chest emblem -->
+        <text x="146" y="274" text-anchor="middle" fill="#4285f4" font-family="JetBrains Mono,monospace" font-size="30" font-weight="800" filter="url(#glow)">&lt;/&gt;</text>
+        <!-- Google 4-color power strip -->
+        <circle cx="114" cy="296" r="6" fill="#4285f4"/>
+        <circle cx="135" cy="296" r="6" fill="#ea4335"/>
+        <circle cx="157" cy="296" r="6" fill="#fbbc05"/>
+        <circle cx="178" cy="296" r="6" fill="#34a853"/>
+        <!-- Belt -->
+        <rect x="92" y="328" width="108" height="16" rx="8" fill="#0d1324" stroke="#fbbc05" stroke-width="2.5"/>
+
+        <!-- Neck -->
+        <rect x="130" y="176" width="38" height="28" rx="8" fill="#0f172a" stroke="#4285f4" stroke-width="3"/>
+
+        <!-- Head -->
+        <g class="g-head">
+          <!-- Antenna -->
+          <line x1="146" y1="68" x2="146" y2="28" stroke="#fbbc05" stroke-width="8" stroke-linecap="round"/>
+          <circle class="antenna-orb" cx="146" cy="22" r="14" fill="#ea4335" filter="url(#glow)"/>
+          <circle cx="142" cy="18" r="4" fill="#fff" opacity=".8"/>
+          <!-- Side ear pod -->
+          <rect x="64" y="106" width="22" height="44" rx="10" fill="#4285f4"/>
+          <rect x="68" y="114" width="10" height="28" rx="5" fill="#fbbc05"/>
+          <!-- Helmet -->
+          <rect x="78" y="64" width="154" height="122" rx="46" fill="url(#armorLight)" stroke="#4285f4" stroke-width="5"/>
+          <!-- Glass Visor -->
+          <rect x="106" y="88" width="114" height="72" rx="28" fill="#060911" stroke="rgba(66,133,244,.5)" stroke-width="3"/>
+          <!-- Determined Eyes -->
+          <g class="g-eyes" filter="url(#glow)">
+            <path d="M126 112 L152 120 A12 12 0 1 1 126 122 Z" fill="#4285f4"/>
+            <path d="M174 114 L200 120 A11 11 0 1 1 174 122 Z" fill="#34a853"/>
+            <circle cx="141" cy="120" r="3" fill="#fff"/>
+            <circle cx="188" cy="120" r="3" fill="#fff"/>
+          </g>
+          <!-- Confident pushing grin -->
+          <path d="M142 142 Q164 154 186 141" stroke="#fbbc05" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Helmet highlight -->
+          <path d="M104 78 Q154 68 200 82" stroke="rgba(255,255,255,.28)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Effort sweat sparks -->
+          <g class="effort-sparks">
+            <path d="M62 86 L28 66" stroke="#fbbc05" stroke-width="5" stroke-linecap="round"/>
+            <path d="M54 112 L14 108" stroke="#ea4335" stroke-width="5" stroke-linecap="round"/>
+            <path d="M68 62 L44 34" stroke="#4285f4" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Front leg (driving hard forward) -->
+      <g class="g-leg front-leg">
+        <rect x="132" y="346" width="48" height="94" rx="22" fill="url(#armorDark)" stroke="#4285f4" stroke-width="4.5"/>
+        <circle cx="156" cy="436" r="16" fill="#0f172a" stroke="#ea4335" stroke-width="4.5"/>
+        <rect x="128" y="432" width="46" height="86" rx="21" fill="url(#armorDark)" stroke="#4285f4" stroke-width="4.5"/>
+        <path d="M114 504 h74 a24 24 0 0 1 24 24 v6 H104 v-14 a16 16 0 0 1 10 -16z" fill="#4285f4"/>
+        <rect x="104" y="520" width="108" height="12" rx="6" fill="#ea4335"/>
+      </g>
+
+      <!-- Front arm pushing hard against the wall edge (x=356) -->
+      <g class="g-arm front-arm">
+        <circle cx="144" cy="248" r="24" fill="url(#armorLight)" stroke="#4285f4" stroke-width="4.5"/>
+        <path d="M148 250 L244 268 L338 264" stroke="url(#armorDark)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M148 250 L244 268 L338 264" stroke="#4285f4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="330" y="232" width="26" height="68" rx="12" fill="#ea4335" stroke="#151d33" stroke-width="3"/>
+        <circle cx="343" cy="266" r="7" fill="#fbbc05"/>
       </g>
     </svg>
-    <div class="dust d1"></div><div class="dust d2"></div><div class="dust d3"></div>
   </div>
-  <div class="loader-inner">
-    <div class="loader-logo">LS<span>.</span></div>
-    <div class="loader-track">
-      <div class="loader-runner" id="loaderRunner">
-        <svg class="mini-bot" viewBox="0 0 110 120" width="54" height="60" fill="none">
-          <g class="bot-body">
-            <g class="leg l1"><rect x="30" y="78" width="11" height="26" rx="5.5" fill="#4285f4"/><rect x="28" y="98" width="18" height="8" rx="4" fill="#ea4335"/></g>
-            <g class="leg l2"><rect x="46" y="78" width="11" height="26" rx="5.5" fill="#34a853"/><rect x="45" y="98" width="18" height="8" rx="4" fill="#fbbc05"/></g>
-            <rect x="26" y="44" width="38" height="40" rx="14" fill="#161b2e" stroke="#4285f4" stroke-width="2.5"/>
-            <line x1="46" y1="16" x2="46" y2="8" stroke="#fbbc05" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="46" cy="6" r="4" fill="#ea4335"/>
-            <rect x="24" y="16" width="44" height="32" rx="14" fill="#1b2238" stroke="#4285f4" stroke-width="2.5"/>
-            <rect x="32" y="23" width="32" height="18" rx="8" fill="#07080d"/>
-            <circle cx="44" cy="32" r="3.2" fill="#4285f4"/><circle cx="56" cy="32" r="3.2" fill="#34a853"/>
-            <path d="M58 54 L96 48" stroke="#4285f4" stroke-width="8" stroke-linecap="round"/>
-            <path d="M58 64 L96 62" stroke="#34a853" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="99" cy="48" r="5" fill="#fbbc05"/><circle cx="99" cy="62" r="5" fill="#ea4335"/>
-          </g>
-        </svg>
-        <div class="push-box"></div>
-      </div>
-      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
-    </div>
-    <div class="loader-meta">
-      <span id="loaderStatus">Booting portfolio...</span>
-      <span id="loaderPct">0%</span>
-    </div>
+  <div class="push-wall">
+    <div class="wall-seam"></div>
+    <div class="wall-mark">LS<span>.</span></div>
   </div>
   <button class="loader-skip" id="loaderSkip" type="button">Skip →</button>
 </div>
