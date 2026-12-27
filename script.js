@@ -156,3 +156,46 @@ if(!reduce){
   lb.onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
 
+
+// ===== viral character push preloader =====
+(()=>{
+  const loader=$("#loader"),fill=$("#loaderFill"),runner=$("#loaderRunner"),pct=$("#loaderPct"),status=$("#loaderStatus"),skip=$("#loaderSkip");
+  if(!loader)return;
+  let finished=false;
+  const finish=(instant=false)=>{
+    if(finished)return;finished=true;
+    if(instant){
+      loader.classList.add("done");
+      document.body.classList.remove("loading","pushing");
+      return;
+    }
+    status.textContent="Pushing it live!";
+    loader.classList.add("brace");
+    setTimeout(()=>{
+      document.body.classList.add("pushing");
+      document.body.classList.remove("loading");
+      loader.classList.add("push-out");
+      setTimeout(()=>{
+        loader.classList.add("done");
+        document.body.classList.remove("pushing");
+      },1020);
+    },260);
+  };
+  if(reduce){finish(true);return}
+  skip.onclick=()=>finish(true);
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!finished)finish(true)});
+  let p=0;
+  const msgs=[[0,"Booting portfolio..."],[35,"Loading projects..."],[70,"Powering up FX..."],[95,"Almost there..."]];
+  const step=()=>{
+    if(finished)return;
+    p=Math.min(100,p+(p<60?4+Math.random()*6:3+Math.random()*5));
+    const v=Math.round(p);
+    fill.style.width=v+"%";
+    runner.style.left=v+"%";
+    pct.textContent=v+"%";
+    for(const [at,msg] of msgs)if(v>=at)status.textContent=msg;
+    if(p>=100){finish(false);return}
+    setTimeout(step,45);
+  };
+  requestAnimationFrame(step);
+})();
