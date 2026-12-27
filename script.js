@@ -1,4 +1,4 @@
-﻿const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Typing effect
@@ -159,29 +159,20 @@ if(!reduce){
 
 // ===== giant full-screen robot push reveal =====
 (()=>{
-  const loader=$("#loader"),skip=$("#loaderSkip");
-  if(!loader)return;
+  const loader=$("#loader"),stage=$("#pushStage"),skip=$("#loaderSkip");
+  if(!loader||!stage)return;
   let finished=false;
-  const finish=(instant=false)=>{
+  const done=()=>{
     if(finished)return;finished=true;
-    if(instant){
-      loader.classList.add("done");
-      document.body.classList.remove("loading");
-      return;
-    }
-    loader.classList.add("brace");
-    setTimeout(()=>{
-      loader.classList.remove("brace");
-      loader.classList.add("push-out");
-      setTimeout(()=>{
-        loader.classList.add("done");
-        document.body.classList.remove("loading");
-      },1800);
-    },280);
+    loader.classList.add("done");
+    document.body.classList.remove("loading");
   };
-  if(reduce){finish(true);return}
-  skip.onclick=()=>finish(true);
-  addEventListener("keydown",e=>{if(e.key==="Escape"&&!finished)finish(true)});
-  // Start the giant push right after first paint so the robot + real page are visible immediately
-  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>finish(false),120)));
+  if(reduce){done();return}
+  skip.onclick=done;
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!finished)done()});
+  stage.addEventListener("animationend",e=>{if(e.animationName==="stagePush")done()});
+  // Trigger smooth left-to-right push on next frame
+  requestAnimationFrame(()=>requestAnimationFrame(()=>loader.classList.add("push-out")));
+  // Safety fallback in case animationend doesn't fire
+  setTimeout(done,3900);
 })();

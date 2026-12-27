@@ -183,25 +183,24 @@ body.loading{overflow:hidden}
 #home .hero-text>*{opacity:1;transform:none;animation:none}
 .loader{position:fixed;inset:0;z-index:1000;pointer-events:auto;overflow:hidden}
 .loader.done{display:none}
-.push-wall{position:absolute;top:0;bottom:0;left:clamp(220px,32vw,410px);right:-120vw;background:linear-gradient(135deg,#090c16 0%,#0f1526 55%,#080b13 100%);box-shadow:-26px 0 80px rgba(0,0,0,.78);will-change:transform;display:flex;align-items:center;padding-left:clamp(28px,6vw,90px)}
+.push-stage{position:absolute;top:0;bottom:0;left:0;width:100vw;transform:translate3d(0,0,0);will-change:transform}
+.loader.push-out .push-stage{animation:stagePush 3.4s cubic-bezier(.32,.04,.22,1) forwards}
+.push-wall{position:absolute;top:0;bottom:0;left:0;width:110vw;background:linear-gradient(135deg,#090c16 0%,#0f1526 55%,#080b13 100%);box-shadow:-26px 0 80px rgba(0,0,0,.8);display:flex;align-items:center;padding-left:clamp(28px,8vw,110px)}
 .push-wall::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
-.wall-seam{position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,#4285f4,#ea4335,#fbbc05,#34a853);box-shadow:0 0 28px rgba(66,133,244,.85),0 0 60px rgba(52,168,83,.45)}
-.wall-mark{position:relative;font-size:clamp(5rem,18vw,16rem);font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.04);user-select:none;line-height:1}
-.wall-mark span{color:rgba(52,168,83,.18)}
-.pusher-rig{position:absolute;top:0;bottom:0;left:clamp(220px,32vw,410px);width:0;z-index:2;pointer-events:none;will-change:transform;display:flex;align-items:flex-end}
-.giant-bot{position:absolute;right:-10px;bottom:2vh;height:min(88vh,680px);width:auto;filter:drop-shadow(0 28px 46px rgba(0,0,0,.65));overflow:visible}
-.loader.brace .push-wall,.loader.brace .pusher-rig{animation:braceShake .26s ease-in-out}
-.loader.push-out .push-wall,.loader.push-out .pusher-rig{transition:transform 1.75s cubic-bezier(.52,.02,.2,1);transform:translateX(115vw)}
+.wall-seam{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(180deg,#4285f4,#ea4335,#fbbc05,#34a853);box-shadow:0 0 28px rgba(66,133,244,.9),0 0 60px rgba(52,168,83,.45)}
+.wall-mark{position:relative;font-size:clamp(5rem,18vw,16rem);font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.045);user-select:none;line-height:1}
+.wall-mark span{color:rgba(52,168,83,.2)}
+.pusher-rig{position:absolute;top:0;bottom:0;left:0;width:0;z-index:2;pointer-events:none}
+.giant-bot{position:absolute;right:-8px;bottom:2vh;height:min(88vh,680px);width:auto;filter:drop-shadow(0 28px 46px rgba(0,0,0,.65));overflow:visible}
 /* Robot limb motions */
-.g-torso{transform-origin:146px 346px;animation:botLean .42s ease-in-out infinite alternate}
-.g-head{transform-origin:146px 180px;animation:headBob .42s ease-in-out infinite alternate}
-.g-leg.front-leg{transform-origin:156px 350px;animation:legF .34s ease-in-out infinite alternate}
-.g-leg.back-leg{transform-origin:114px 350px;animation:legB .34s ease-in-out infinite alternate}
-.g-arm.front-arm,.g-arm.back-arm{transform-origin:344px 235px;animation:armPump .34s ease-in-out infinite alternate}
+.g-torso{transform-origin:146px 346px;animation:botLean .48s ease-in-out infinite alternate}
+.g-head{transform-origin:146px 180px;animation:headBob .48s ease-in-out infinite alternate}
+.g-leg.front-leg{transform-origin:156px 350px;animation:legF .42s ease-in-out infinite alternate}
+.g-leg.back-leg{transform-origin:114px 350px;animation:legB .42s ease-in-out infinite alternate}
+.g-arm.front-arm,.g-arm.back-arm{transform-origin:344px 235px;animation:armPump .42s ease-in-out infinite alternate}
 .antenna-orb{animation:orbPulse .7s ease-in-out infinite alternate}
-.effort-sparks{animation:sparkPop .38s ease-in-out infinite alternate}
-.thruster{transform-origin:46px 300px;animation:thrust .18s ease-in-out infinite alternate;opacity:.4}
-.loader.push-out .thruster{opacity:1}
+.effort-sparks{animation:sparkPop .42s ease-in-out infinite alternate}
+.thruster{transform-origin:46px 300px;animation:thrust .2s ease-in-out infinite alternate;opacity:.95}
 /* Dust puffs kicking behind giant feet */
 .dust-cloud{position:absolute;right:clamp(140px,22vw,280px);bottom:2vh;width:160px;height:120px}
 .puff{position:absolute;border-radius:50%;opacity:0;filter:blur(3px)}
@@ -209,25 +208,23 @@ body.loading{overflow:hidden}
 .p2{width:62px;height:62px;right:24px;bottom:22px;background:rgba(66,133,244,.5)}
 .p3{width:40px;height:40px;right:12px;bottom:48px;background:rgba(52,168,83,.5)}
 .p4{width:54px;height:54px;right:40px;bottom:8px;background:rgba(234,67,53,.42)}
-.loader.push-out .puff{animation:giantPuff .65s ease-out infinite}
-.loader.push-out .p2{animation-delay:.16s}
-.loader.push-out .p3{animation-delay:.32s}
-.loader.push-out .p4{animation-delay:.48s}
+.loader.push-out .puff{animation:giantPuff .72s ease-out infinite}
+.loader.push-out .p2{animation-delay:.18s}
+.loader.push-out .p3{animation-delay:.36s}
+.loader.push-out .p4{animation-delay:.54s}
 .loader-skip{position:fixed;right:22px;bottom:22px;z-index:1005;background:rgba(12,16,28,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#e8ecf6;padding:8px 16px;border-radius:99px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s}
 .loader-skip:hover{border-color:#4285f4;color:#fff}
-@keyframes braceShake{0%,100%{transform:translateX(0)}30%{transform:translateX(-12px)}65%{transform:translateX(8px)}}
+@keyframes stagePush{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(calc(100vw + 480px),0,0)}}
 @keyframes botLean{from{transform:rotate(8deg) translateY(0)}to{transform:rotate(14deg) translateY(6px)}}
 @keyframes headBob{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes legF{from{transform:rotate(-20deg)}to{transform:rotate(24deg)}}
 @keyframes legB{from{transform:rotate(24deg)}to{transform:rotate(-20deg)}}
-@keyframes armPump{from{transform:scaleX(1)}to{transform:scaleX(.95)}}
+@keyframes armPump{from{transform:scaleX(1)}to{transform:scaleX(.96)}}
 @keyframes orbPulse{from{opacity:.75;transform:scale(.95)}to{opacity:1;transform:scale(1.12)}}
 @keyframes sparkPop{from{opacity:.35;transform:translate(0,0)}to{opacity:1;transform:translate(-10px,-8px)}}
 @keyframes thrust{from{transform:scaleX(.8)}to{transform:scaleX(1.35)}}
 @keyframes giantPuff{0%{transform:translate(0,0) scale(.5);opacity:.9}100%{transform:translate(-130px,-42px) scale(2.1);opacity:0}}
 @media(max-width:700px){
-  .push-wall{left:46vw}
-  .pusher-rig{left:46vw}
   .giant-bot{height:min(74vh,500px);right:-8px;bottom:6vh}
 }
 @media(prefers-reduced-motion:reduce){#loader{display:none!important}body.loading{overflow:auto!important}}
